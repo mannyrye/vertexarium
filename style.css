@@ -1,0 +1,16 @@
+:root { color-scheme: light dark; --ink:#111; --paper:#fff; --soft:#f1f3f6; --line:#c9ced6; --link:#0b4fa8; --quiet:#4a4f57; }
+@media (prefers-color-scheme: dark) { :root { --ink:#f3f4f6; --paper:#111418; --soft:#1c2128; --line:#3b424d; --link:#8ec1ff; --quiet:#c0c6cf; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font: 1.25rem/1.6 -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif; }
+a { color:var(--link); text-underline-offset:.15em; } a:focus-visible, summary:focus-visible { outline:3px solid var(--link); outline-offset:3px; }
+.skip { position:absolute; left:-999px; } .skip:focus { left:16px; top:16px; background:var(--paper); padding:8px 12px; }
+header, main, footer { max-width: 60rem; margin:0 auto; padding: 0 20px; }
+header { display:flex; flex-wrap:wrap; gap:4px 24px; align-items:center; justify-content:space-between; padding-top:18px; padding-bottom:18px; }
+header .name { display:flex; gap:12px; align-items:center; font-weight:700; font-size:1.4rem; color:var(--ink); text-decoration:none; } header img { width:48px; height:48px; border-radius:11px; }
+nav { display:flex; gap:8px 22px; flex-wrap:wrap; } nav a { display:inline-block; padding:8px 0; }
+h1 { font-size: clamp(2rem, 6vw, 3.1rem); line-height:1.15; margin: 1.2rem 0 .8rem; text-wrap:balance; } h2 { font-size:1.6rem; line-height:1.25; margin:2.4rem 0 .6rem; }
+main p, main li { max-width: 42rem; } .lead { font-size:1.45rem; } .quiet { color:var(--quiet); }
+figure { margin:2rem 0; } figure img { width:100%; height:auto; border:1px solid var(--line); border-radius:14px; display:block; } figcaption { color:var(--quiet); font-size:1.1rem; margin-top:.5rem; }
+.two { display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap:8px 40px; } .two h2 { margin-top:1.4rem; }
+.draft { background:var(--soft); border:2px solid var(--line); border-radius:12px; padding:12px 18px; }
+footer { border-top:1px solid var(--line); margin-top:3.5rem; padding-top:18px; padding-bottom:40px; color:var(--quiet); font-size:1.1rem; }
