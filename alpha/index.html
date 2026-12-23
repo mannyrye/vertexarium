@@ -203,6 +203,9 @@ body.desk #result { min-height: 28px; padding: 2px 6px; font-size: 14px; } body.
 /* installed on an iPad or iPhone: the page fills the whole window (100dvh leaves out the strip behind the clock, and the same height was wasted at the bottom);
    where the page does lie behind the clock, the menus start below iPadOS's blur, which reaches about 26 pt further than the safe area */
 @media (display-mode: standalone) and (pointer: coarse) { body { position: fixed; inset: 0; height: auto; padding-top: calc(env(safe-area-inset-top) + min(env(safe-area-inset-top), 26px)); } }
+@media (display-mode: standalone) and (pointer: coarse) { html { min-height: min(100lvh, calc(100% + env(safe-area-inset-top))); } }   /* WebKit makes the installed page short by the clock's strip otherwise */
+/* an iPad window (not full screen): the red, yellow and green buttons lie on the page's top left corner, and nothing reports them to a web page; app.js sees that the window is smaller than the screen */
+body.ipadwin { padding-top: max(40px, calc(env(safe-area-inset-top) + min(env(safe-area-inset-top), 26px))); }
 </style>
 </head>
 <body>
