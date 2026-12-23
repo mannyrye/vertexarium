@@ -109,7 +109,7 @@ button svg { display: block; }
 #menubar button[aria-expanded=true], .top[aria-expanded=true] { background: var(--shade); }
 #morebtn { display: none; align-items: center; gap: 7px; }
 #panelbtn { min-width: 44px; } #result { margin-inline-start: 6px; } #resultval { background: var(--shade); border-radius: 7px; padding: 5px 9px; font-weight: 600; }
-#info { border: 0; background: none; padding: 0; width: 34px; min-height: 30px; display: grid; place-items: center; flex: none; margin-inline-start: -8px; } #info.on { color: #1a7f37; } @media (prefers-color-scheme: dark) { #info.on { color: #30d158; } } @media (pointer: coarse) { #info { width: 44px; min-height: 44px; } } #panelbtn[aria-pressed=true] { background: var(--shade); }
+#info { border: 0; background: none; padding: 0; width: 34px; min-height: 30px; display: grid; place-items: center; flex: none; margin-inline-start: -8px; } #info.on { color: #1a7f37; } @media (prefers-color-scheme: dark) { #info.on { color: #30d158; } } @media (pointer: coarse) { #info { width: 44px; min-height: 44px; } } @keyframes wink { 50% { opacity: .1; } } #info.wink svg { animation: wink .45s ease-in-out .2s 2; } #panelbtn[aria-pressed=true] { background: var(--shade); }
 
 #tabs { grid-area: tabs; display: flex; gap: 2px; padding: 3px 8px 0; border-bottom: 1px solid var(--gl-ui-separator); min-width: 0; }
 #tabs .tablist { display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
@@ -208,6 +208,8 @@ body.desk #result { min-height: 28px; padding: 2px 6px; font-size: 14px; } body.
 /* an iPad window (not full screen): the red, yellow and green buttons lie on the page's top left corner, 20 to 62 pt from the left and level with the first row, and nothing
    reports them to a web page; app.js sees that the window is smaller than the screen. As Safari does, the first row moves to the right and the buttons fit beside it (his idea, Dec 23) */
 body.ipadwin #bar { padding-inline-start: 78px; }
+/* a graph has just been recognized */
+#glow { position: fixed; inset: 0; z-index: 60; pointer-events: none; border: 7px solid #1a7f37; border-radius: 14px; transition: opacity .8s ease-out; } #glow.out { opacity: 0; } @media (prefers-color-scheme: dark) { #glow { border-color: #30d158; } }
 </style>
 </head>
 <body>
