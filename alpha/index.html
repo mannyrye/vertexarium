@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0F3D3E">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ECECEC">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#323232">
 <meta name="application-name" content="Vertexarium">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Vertexarium">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="apple-touch-icon" sizes="167x167" href="icons/apple-touch-icon-167.png">
 <link rel="apple-touch-icon" sizes="152x152" href="icons/apple-touch-icon-152.png">
@@ -199,6 +200,9 @@ body.desk #result { min-height: 28px; padding: 2px 6px; font-size: 14px; } body.
 /* the web site's page: the place to install the app from */
 #gate { position: fixed; inset: 0; z-index: 90; background: var(--gl-ui-window); display: grid; place-items: center; padding: 20px; overflow: auto; text-align: center; font-size: 18px; } #gate > div { max-width: 520px; } #gate h2 { font-size: 30px; margin: 10px 0; } #gate button { font-size: 18px; min-height: 48px; padding: 8px 26px; }
 .lockpage { position: fixed; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; font-size: 18px; background: var(--gl-ui-window); } .lockpage h2 { font-size: 30px; margin: 10px 0; } .lockpage input { font-size: 20px; min-height: 48px; text-align: center; width: min(320px, 80vw); } .lockpage button { font-size: 18px; min-height: 48px; padding: 8px 34px; }
+/* installed on an iPad or iPhone: the page fills the whole window (100dvh leaves out the strip behind the clock, and the same height was wasted at the bottom);
+   where the page does lie behind the clock, the menus start below iPadOS's blur, which reaches about 26 pt further than the safe area */
+@media (display-mode: standalone) and (pointer: coarse) { body { position: fixed; inset: 0; height: auto; padding-top: calc(env(safe-area-inset-top) + min(env(safe-area-inset-top), 26px)); } }
 </style>
 </head>
 <body>
