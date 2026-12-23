@@ -109,7 +109,7 @@ button svg { display: block; }
 #menubar button[aria-expanded=true], .top[aria-expanded=true] { background: var(--shade); }
 #morebtn { display: none; align-items: center; gap: 7px; }
 #panelbtn { min-width: 44px; } #result { margin-inline-start: 6px; } #resultval { background: var(--shade); border-radius: 7px; padding: 5px 9px; font-weight: 600; }
-#info { border: 0; background: none; padding: 0; width: 34px; min-height: 30px; display: grid; place-items: center; flex: none; margin-inline-start: -8px; } #info.on { color: #1a7f37; } @media (prefers-color-scheme: dark) { #info.on { color: #30d158; } } @media (pointer: coarse) { #info { width: 44px; min-height: 44px; } } @keyframes wink { 50% { opacity: .1; } } #info.wink svg { animation: wink .45s ease-in-out .2s 2; } #panelbtn[aria-pressed=true] { background: var(--shade); }
+#info { border: 0; background: none; padding: 0; width: 34px; min-height: 30px; display: grid; place-items: center; flex: none; margin-inline-start: -8px; } #info svg { overflow: visible; } #info.on { color: #34c759; } @media (prefers-color-scheme: dark) { #info.on { color: #30d158; } } @media (pointer: coarse) { #info { width: 44px; min-height: 44px; } } @keyframes wink { 50% { opacity: .1; } } #info.wink svg { animation: wink .45s ease-in-out .2s 2; } #panelbtn[aria-pressed=true] { background: var(--shade); }
 
 #tabs { grid-area: tabs; display: flex; gap: 2px; padding: 3px 8px 0; border-bottom: 1px solid var(--gl-ui-separator); min-width: 0; }
 #tabs .tablist { display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
@@ -133,7 +133,7 @@ button svg { display: block; }
 .inline { position: absolute; z-index: 3; min-width: 90px; min-height: 30px !important; background: var(--gl-ui-paper) !important; color: var(--gl-ui-ink); padding: 2px 7px; font-size: 16px; text-align: center; border: 2px solid var(--gl-ui-selection) !important; }
 
 #status { grid-area: status; display: flex; align-items: center; gap: 14px; padding: 2px 6px 2px 12px; border-top: 1px solid var(--gl-ui-separator); white-space: nowrap; min-width: 0; font-size: 14px; }
-#counts { font-weight: 600; } #stext { overflow: hidden; text-overflow: ellipsis; min-width: 0; } 
+#counts { opacity: .85; } #coords { opacity: .85; margin-inline-start: -4px; } #build { opacity: .75; font-size: 12px; } #zval { padding: 0 2px; min-width: 52px; } #stext { overflow: hidden; text-overflow: ellipsis; min-width: 0; } 
 @media (prefers-color-scheme: dark) { }
 #zoom { display: flex; align-items: center; flex: none; } #zoom button { border: 0; background: none; padding: 0 9px; min-width: 36px; display: grid; place-items: center; min-height: 32px; } #zval { min-width: 58px !important; }
 @media (pointer: coarse) { #zoom button { min-width: 44px; min-height: 44px; } }
@@ -147,9 +147,9 @@ table.inv .v { text-align: end; font-variant-numeric: tabular-nums; overflow-wra
 #err { color: var(--gl-ui-highlight); font-weight: 600; } #err:empty { display: none; }
 
 .menu { position: fixed; z-index: 60; min-width: 220px; max-width: min(400px, calc(100vw - 16px)); overflow: auto; background: var(--gl-ui-panel); border: 1px solid var(--gl-ui-separator); border-radius: 10px; box-shadow: 0 10px 34px rgba(0, 0, 0, .28); padding: 5px; }
-.mitem { display: flex; align-items: center; gap: 8px; padding: 3px 10px; min-height: max(28px, var(--t)); border-radius: 6px; cursor: default; user-select: none; } .mitem:focus { background: var(--gl-ui-selection); color: var(--on-sel); outline: none; } .mitem[aria-disabled=true] { opacity: .5; }
+.mitem { display: flex; align-items: center; gap: 8px; padding: 3px 10px; min-height: max(28px, var(--t)); border-radius: 6px; cursor: default; user-select: none; } .mitem:focus { background: var(--gl-ui-selection); color: var(--on-sel); outline: none; } .mitem[aria-disabled=true], .mitem.none { opacity: .5; }
 .mcheck { width: 14px; flex: none; font-weight: 700; } .mlabel { flex: 1; } .mkey { opacity: .85; padding-inline-start: 18px; font-size: 13px; } .mglyph { width: 32px; flex: none; display: grid; place-items: center; } .menu { --glyph-ground: var(--gl-ui-panel); } .mitem:focus { --glyph-ground: var(--gl-ui-selection); } .mfold { transition: transform .12s; font-size: 18px; line-height: 1; } [aria-expanded=true] > .mfold { transform: rotate(90deg); }
-.msep { height: 1px; background: var(--gl-ui-separator); margin: 5px 8px; } .mhead { padding: 7px 10px 2px 32px; font-size: 12.5px; font-weight: 600; }
+.msep { height: 1px; background: var(--gl-ui-separator); margin: 5px 8px; } .mhead { padding: 7px 10px 2px; font-size: 12.5px; font-weight: 600; } .menu:focus { outline: none; }
 
 dialog { color: var(--gl-ui-text); background: var(--gl-ui-panel); border: 1px solid var(--gl-ui-separator); border-radius: 13px; padding: 0; max-width: calc(100vw - 20px); max-height: calc(100dvh - 20px); box-shadow: 0 16px 60px rgba(0, 0, 0, .35); } dialog::backdrop { background: rgba(0, 0, 0, .3); }
 dialog.ask, dialog.tell { width: min(480px, calc(100vw - 20px)); padding: 16px 18px; overflow: auto; } dialog.tell { width: min(680px, calc(100vw - 20px)); } dialog h2 { font-size: 17px; margin: 0 0 6px; } .fhelp { margin: 0 0 10px; }
@@ -173,7 +173,7 @@ kbd { font: 13px var(--gl-font-mono); }
 
 /* a computer: the Mac app's window (app.js puts the class on) */
 body.desk { grid-template: "bar bar bar" auto "tabs tabs tabs" auto "tools canvas side" minmax(0, 1fr) "status status side" auto / 47px minmax(0, 1fr) 312px; } body.desk.noside { grid-template-columns: 47px minmax(0, 1fr) 0; }
-body.desk #cmds { display: none; } body.desk #menubar button, body.desk #panelbtn { flex-direction: row; min-height: 30px; font-size: 14px; font-weight: 400; gap: 6px; } body.desk #menubar .mbg { display: none; } body.desk #menubar button { padding: 4px 10px; }
+body.desk #cmds { display: none; } body.desk #menubar button, body.desk #panelbtn { flex-direction: row; min-height: 30px; font-size: 14px; font-weight: 400; gap: 6px; } body.desk #menubar .mbg { display: none; } body.desk #menubar button { padding: 4px 10px; } body.desk #menubar { flex-wrap: wrap; } @media (max-width: 1320px) { body.desk #menubar button { padding: 4px 7px; } body.desk #panelbtn .lab { display: none; } }
 body.desk #palette { grid-area: tools; position: static; grid-template-columns: 44px; align-content: start; border-radius: 0; border-width: 0 1px 0 0; box-shadow: none; padding: 1px; max-height: none; background: var(--gl-ui-window); }
 body.desk #palette button { height: 38px; min-height: 38px; } body.desk #palette button[data-key]::before { content: attr(data-key); position: absolute; right: 3px; top: 1px; font-size: 9.5px; font-weight: 600; }
 body.desk #result { min-height: 28px; padding: 2px 6px; font-size: 14px; } body.desk #resultval { background: none; padding: 0; }
@@ -209,7 +209,8 @@ body.desk #result { min-height: 28px; padding: 2px 6px; font-size: 14px; } body.
    reports them to a web page; app.js sees that the window is smaller than the screen. As Safari does, the first row moves to the right and the buttons fit beside it (his idea, Dec 23) */
 body.ipadwin #bar { padding-inline-start: 78px; }
 /* a graph has just been recognized */
-#glow { position: fixed; inset: 0; z-index: 60; pointer-events: none; border: 7px solid #1a7f37; border-radius: 14px; transition: opacity .8s ease-out; } #glow.out { opacity: 0; } @media (prefers-color-scheme: dark) { #glow { border-color: #30d158; } }
+#glow { position: absolute; inset: 0; z-index: 9; pointer-events: none; border: 8px solid #34c759; transition: opacity .8s ease-out; } #glow.out { opacity: 0; } @media (prefers-color-scheme: dark) { #glow { border-color: #30d158; } }
+@media (max-width: 599px), (max-height: 520px) { #build { display: none; } }   /* a phone's line is for p, q, x and y; Help, About has the build there */
 </style>
 </head>
 <body>
