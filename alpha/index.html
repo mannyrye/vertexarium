@@ -211,6 +211,30 @@ body.ipadwin #bar { padding-inline-start: 78px; }
 /* a graph has just been recognized */
 #glow { position: absolute; inset: 0; z-index: 9; pointer-events: none; border: 8px solid #34c759; transition: opacity .8s ease-out; } #glow.out { opacity: 0; } @media (prefers-color-scheme: dark) { #glow { border-color: #30d158; } }
 @media (max-width: 599px), (max-height: 520px) { #build { display: none; } }   /* a phone's line is for p, q, x and y; Help, About has the build there */
+
+/* ---- the tablet's window, measured against pictures of the iPad app at the same size (Dec 23 2026) ---- */
+body:not(.desk) { --gl-ui-window: #f2f2f7; } @media (prefers-color-scheme: dark) { body:not(.desk) { --gl-ui-window: #1c1c1e; } }
+.tb { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 44px; min-width: 44px; } .tb[aria-disabled=true] { opacity: .4; cursor: default; } .tb[aria-disabled=true]:hover { border-color: transparent !important; } #laserbtn[aria-pressed=true] { background: var(--shade); }
+#laser { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 8; }
+.cmdfind { width: min(520px, calc(100vw - 24px)); } .cmdfind input { width: 100%; font-size: 16px; } .cmdlist { max-height: 50vh; overflow: auto; margin: 8px 0; } .cmdlist button { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 12px; background: none; border: 0; border-bottom: 1px solid var(--gl-ui-separator); border-radius: 0; text-align: start; } .cmdlist small { opacity: .8; text-align: end; }
+body:not(.desk) #bar { background: var(--gl-ui-paper); border-bottom: 0; padding-block: 4px; gap: 2px; } body:not(.desk) #menubar button, body:not(.desk) #cmdbar button, body:not(.desk) #panelbtn, body:not(.desk) .tb { font-weight: 500; font-size: 12px; } body:not(.desk) .mbg { height: 23px; }
+body:not(.desk) #resultval { border-radius: 15px; padding: 6px 11px; } body:not(.desk) #cmds { padding: 5px 6px 4px; } body:not(.desk) #cmdbar button { padding: 2px 10px; gap: 2px; }
+body:not(.desk) #tabs { background: var(--gl-ui-window); padding: 4px 10px; align-items: center; } body:not(.desk) #tabs .spacer { flex: 1; } body:not(.desk) #tabs .tab { border: 1px solid transparent; border-radius: 9px; min-height: 36px; padding: 0 2px; gap: 3px; } body:not(.desk) #tabs .tab.on { border-color: var(--gl-ui-separator); }
+body:not(.desk) #tabs .new { border: 0; min-height: 38px; } body:not(.desk) #tabs .x { width: 32px; opacity: 1; } body:not(.desk) #tabs .x svg { box-sizing: content-box; padding: 5px; border-radius: 50%; background: #8a8a8e; color: #fff; } #tabs .more { align-self: stretch; width: 30px; display: grid; place-items: center; opacity: .6; flex: none; } #tabs .kdot { width: 8px; height: 8px; border-radius: 50%; background: #34c759; flex: none; }
+body:not(.desk) #tabs .tname { padding-inline-end: 3px; }
+body:not(.desk) #status { padding-block: 0; min-height: 34px; gap: 10px; } body:not(.desk) #status #info { margin-block: -6px; margin-inline-start: -10px; } body:not(.desk) #zoom button { min-height: 34px; } body:not(.desk) #zout, body:not(.desk) #zin { opacity: .75; }
+@media (min-width: 600px) and (min-height: 521px) {
+  body:not(.desk) #palette { background: none; border: 0; box-shadow: none; padding: 0; display: block; overflow: visible; max-height: none; } .pbox { display: grid; grid-template-columns: 46px 46px; background: var(--gl-ui-panel); border-radius: 13px; padding: 3px; box-shadow: 0 2px 12px rgba(0, 0, 0, .16); max-height: calc(100vh - 330px); overflow: auto; scrollbar-width: none; } .pundo { margin-bottom: 9px; box-shadow: none; border: 1px solid var(--gl-ui-separator); }
+  body:not(.desk) #palette .pbox button { width: 46px; border-radius: 4px; } body:not(.desk) #palette button[data-key]::before { content: attr(data-key); position: absolute; right: 4px; top: 2px; font-size: 9px; opacity: .7; }
+  body:not(.desk) #palette button[data-opts]::after, body:not(.desk) #palette button[aria-pressed=true][data-opts]::after { content: ''; position: absolute; right: 5px; bottom: 5px; width: 4.5px; height: 4.5px; box-sizing: content-box; border: solid currentColor; border-width: 0 1.2px 1.2px 0; transform: rotate(45deg) scale(.8); opacity: .65; }
+}
+@media (max-width: 860px) { body:not(.desk) #menubar button, body:not(.desk) .tb, body:not(.desk) #panelbtn { padding-inline: 7px; } }
+@media (max-width: 760px) { #claudebtn, #cmdbtn, #setbtn, body:not(.desk) #result .lab { display: none; } } @media (max-width: 599px), (max-height: 520px) { .tb { display: none; } }
+body.desk #claudebtn, body.desk #cmdbtn, body.desk #setbtn { display: none; } body.desk .tb { min-height: 30px; min-width: 38px; } body.desk .tb .lab { display: none; }
+body:not(.desk) #palette [data-id=vertex] svg, body:not(.desk) #palette [data-id=edge] svg, body:not(.desk) #palette [data-id=arc] svg, body:not(.desk) #palette [data-id=erase] svg, body:not(.desk) #palette [data-id=label] .gmask, body:not(.desk) #palette [data-id=shape] svg, body:not(.desk) #palette [data-id=paint] svg { transform: scale(.86); } body:not(.desk) #palette [data-id=text] .gmask { transform: scale(1.35); }
+#menubar [data-name=Edit] .gmask { transform: scale(1.2); } #cmdbar [data-name=Paths] .gmask, #cmdbar [data-name=Topology] .gmask { transform: scale(1.12); } @media (prefers-color-scheme: light) { body:not(.desk) #palette button[aria-pressed=true] { background: #b9d9f6; } body:not(.desk) { --gl-ui-text: #000; } }
+body:not(.desk) #menubar button { min-width: 44px; } body:not(.desk) #tabs { padding-block: 0; } body:not(.desk) #tabs .tab { min-height: 44px; border: 0; background: none; position: relative; z-index: 0; } body:not(.desk) #tabs .tab.on::before { content: ''; position: absolute; inset: 4px 0; background: var(--gl-ui-paper); border: 1px solid var(--gl-ui-separator); border-radius: 9px; z-index: -1; } body:not(.desk) #tabs .new { min-height: 44px; }
+@media (pointer: coarse) { body:not(.desk) #zoom button { min-height: 44px; margin-block: -10px 0; } }   /* 44 points to touch, in a line as slim as the iPad's */
 </style>
 </head>
 <body>
