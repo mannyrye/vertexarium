@@ -209,7 +209,9 @@ body.desk #result { min-height: 28px; padding: 2px 6px; font-size: calc(14px * v
 @media print { #bar, #tabs, #palette, #blackbar, #status, #side, #toast, .card { display: none !important; } body { display: block; } #wrap { position: static; height: auto; } #canvas { position: static; } }
 
 /* the web site's page: the place to install the app from */
-#gate { position: fixed; inset: 0; z-index: 90; background: var(--gl-ui-window); display: grid; place-items: center; padding: 20px; overflow: auto; text-align: center; font-size: calc(18px * var(--ui, 1)); } #gate > div { max-width: 520px; } #gate h2 { font-size: calc(30px * var(--ui, 1)); margin: 10px 0; } #gate button { font-size: calc(18px * var(--ui, 1)); min-height: 48px; padding: 8px 26px; }
+#gate { position: fixed; inset: 0; z-index: 90; background: var(--gl-ui-window); display: grid; grid-template-columns: minmax(0, 520px); justify-content: center; align-items: start; padding: 20px; overflow: auto; text-align: center; font-size: calc(18px * var(--ui, 1)); } #gate > div { max-width: 520px; } #gate h2 { font-size: calc(30px * var(--ui, 1)); margin: 10px 0; } #gate button { font-size: calc(18px * var(--ui, 1)); min-height: 48px; padding: 8px 26px; }
+#gate h3 { font-size: calc(24px * var(--ui, 1)); margin: 26px 0 8px; } #gate select { font-size: calc(18px * var(--ui, 1)); min-height: 48px; max-width: 100%; margin-top: 6px; padding: 6px 10px; } #gatehow { text-align: left; } #gatehow ol { padding-left: 1.6em; margin: 14px 0; } #gatehow li { margin: 0 0 22px; font-weight: 600; } #gatehow li p { margin: 0 0 8px; font-weight: 400; font-size: calc(20px * var(--ui, 1)); line-height: 1.35; }
+#gatehow svg { display: block; width: min(100%, 420px); height: auto; font-family: inherit; } #gatehow .bx { fill: var(--gl-ui-panel); stroke: var(--gl-ui-separator); stroke-width: 1.5; } #gatehow .bx2 { fill: var(--gl-ui-window); stroke: var(--gl-ui-separator); stroke-width: 1.5; } #gatehow .hair { stroke: var(--gl-ui-separator); } #gatehow .ring { fill: none; stroke: #D9480F; stroke-width: 4; } #gatehow .on { fill: #1F7A3A; } .gnote { font-size: calc(17px * var(--ui, 1)); } .gdone { font-size: calc(22px * var(--ui, 1)); }
 .lockpage { position: fixed; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; font-size: calc(18px * var(--ui, 1)); background: var(--gl-ui-window); } .lockpage h2 { font-size: calc(30px * var(--ui, 1)); margin: 10px 0; } .lockpage input { font-size: calc(20px * var(--ui, 1)); min-height: 48px; text-align: center; width: min(320px, 80vw); } .lockpage button { font-size: calc(18px * var(--ui, 1)); min-height: 48px; padding: 8px 34px; }
 /* installed on an iPad or iPhone: the page fills the whole window (100dvh leaves out the strip behind the clock, and the same height was wasted at the bottom);
    where the page does lie behind the clock, the menus start below iPadOS's blur, which reaches about 26 pt further than the safe area */
@@ -456,16 +458,85 @@ body.paned:not(.desk) #cmdbar, body.paned:not(.desk) #cmds { display: none; } .s
 </style>
 </head>
 <body>
-<section id="gate" hidden aria-labelledby="gatet"><div><img src="icons/icon-192.png" alt="" width="96" height="96"><h2 id="gatet">Vertexarium</h2><p>Draw graphs and study them: invariants, automorphism groups, Cayley graphs. An early (alpha) version, free.</p><button id="gatebtn" class="primary" hidden>Install Vertexarium</button><p id="gatehow"></p><p>Once installed it has its own window, works with no network, and tells you when there is a new version.</p></div></section>
+<section id="gate" hidden aria-labelledby="gatet"><div><img src="icons/icon-192.png" alt="" width="96" height="96"><h2 id="gatet">Vertexarium</h2><p>Draw graphs and study them: invariants, automorphism groups, Cayley graphs. An early (alpha) version, free.</p><button id="gatebtn" class="primary" hidden>Install Vertexarium</button><h3>How to install it</h3><p><label for="gatepick">You are using</label><br><select id="gatepick"></select></p><div id="gatehow" aria-live="polite"></div><p><button id="gatecopy">Copy the link</button></p><p id="gatesaid" role="status"></p><p>Once installed it has its own window, works with no network, and tells you when there is a new version.</p></div></section>
 <section id="lock" class="lockpage" hidden><form><img src="icons/icon-192.png" alt="" width="96" height="96"><h2>Vertexarium</h2><p><label for="pw">The testers’ password</label></p><p><input id="pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false"></p><p id="lockmsg" role="alert"></p><button class="primary">Open</button></form></section>
 <script>
+// Web/app/install.js — the page people see in a browser tab: how to install the app, step by step with pictures, for the browser they are
+// in (Ramón, Dec 24 2026: many have never put a web app on their Home Screen). The words follow iOS 26 and 27, Chrome and Edge of 2026.
+// Used by app.js and, as plain text, by alpha.py. The pictures only repeat the words, so a screen reader passes over them.
+function installKind(ua, touch, plat = '') {
+  const pad = /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && touch > 1);
+  if (pad) {
+    if (/FBA[NV]|Instagram|LinkedInApp|Line\/|GSA\/|Twitter/.test(ua) || !/Safari\//.test(ua)) return 'inapp';
+    if (/CriOS/.test(ua)) return 'ioschrome'; if (/FxiOS|EdgiOS|OPT\/|DuckDuckGo|Brave/.test(ua)) return 'iosother';
+    if (!/iPhone|iPod/.test(ua)) return 'ipad';
+    const v = +((/Version\/(\d+)/.exec(ua) || [])[1] || 27); return v >= 27 ? 'iphone27' : v === 26 ? 'iphone26' : 'iphone18';
+  }
+  if (/Android/.test(ua)) return /; wv\)|FBA[NV]|Instagram|LinkedInApp/.test(ua) ? 'inappandroid' : /SamsungBrowser/.test(ua) ? 'samsung' : /Firefox/.test(ua) ? 'firefoxandroid' : 'android';
+  if (/Firefox/.test(ua)) return /Mac/.test(ua) ? 'macsafari' : /Win/.test(ua) ? 'winfirefox' : 'linuxfirefox';
+  if (/CrOS/.test(ua)) return 'chromebook'; if (/Mac/.test(ua) && !/Chrome|Edg/.test(ua)) return 'macsafari';
+  return /Edg\//.test(ua) ? 'edge' : 'chrome';
+}
+const installPictures = (() => {
+  const ink = 'stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"', g = (x, y, d) => `<g transform="translate(${x} ${y})" ${ink}>${d}</g>`;
+  const t = (x, y, s, a = 'start', w = 400, z = 17) => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="${z}" font-weight="${w}" fill="currentColor">${s}</text>`;
+  const ring = (x, y, w, h = w) => `<rect class="ring" x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${Math.min(w, h) / 2}"/>`, box = (x, y, w, h, r = 14) => `<rect class="bx" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+  const svg = (h, s) => `<svg viewBox="0 0 340 ${h}" aria-hidden="true" focusable="false">${s}</svg>`;
+  const I = { lines: '<path d="M-9 -6H9M-9 0H9M-9 6H3"/>', dots: '<path d="M-8 0h.1M0 0h.1M8 0h.1" stroke-width="5"/>', vdots: '<path d="M0 -8v.1M0 0v.1M0 8v.1" stroke-width="5"/>', share: '<path d="M-4 -4H-8V11H8V-4H4M0 4V-13M-5 -8L0 -13L5 -8"/>', down: '<path d="M-6 -3L0 4L6 -3"/>', plus: '<rect x="-10" y="-10" width="20" height="20" rx="5"/><path d="M-5 0H5M0 -5V5"/>', install: '<path d="M-1 -9H-8a2 2 0 0 0 -2 2V4a2 2 0 0 0 2 2H8a2 2 0 0 0 2 -2V1M-5 11H5M5 -11V-1M1 -5L5 -1L9 -5"/>', compass: '<circle r="11"/><path d="M5 -5L2 2L-5 5L-2 -2Z"/>' };
+  const app = (x, y, s) => `<image href="icons/icon-192.png" x="${x}" y="${y}" width="${s}" height="${s}"/>`;
+  const bar = (left, right, hit) => svg(76, box(8, 12, 324, 52, 26) + t(170, 44, 'vertexarium.com', 'middle') + (left ? g(38, 38, I[left]) : '') + (right ? g(302, 38, I[right]) : '') + ring(hit === 'left' ? 38 : 302, 38, 46));
+  const row = (icon, label) => svg(76, box(8, 12, 324, 52) + g(40, 38, I[icon]) + t(68, 44, label) + ring(170, 38, 330, 58));
+  const above = (hit) => svg(76, box(8, 12, 324, 52) + g(40, 38, I.lines) + t(68, 44, 'vertexarium.com') + g(302, 38, I[hit]) + ring(302, 38, 46));
+  return {
+    page: () => bar('lines', '', 'left'), more: () => bar('', 'dots', 'right'), top: () => above('share'), chromeshare: () => above('share'), vmenu: () => above('vdots'), compass: () => bar('', 'compass', 'right'),
+    share: () => row('share', 'Share'), viewmore: () => svg(96, box(8, 8, 324, 80) + ['Copy', 'Bookmark'].map((x, i) => `<circle class="bx2" cx="${66 + i * 96}" cy="36" r="19"/>` + t(66 + i * 96, 76, x, 'middle', 400, 15)).join('') + `<circle class="bx2" cx="268" cy="36" r="19"/>` + g(268, 36, I.down) + t(268, 76, 'View More', 'middle', 400, 15) + ring(268, 36, 48)),
+    home: () => row('plus', 'Add to Home Screen'), homeA: () => row('plus', 'Add to Home screen'), dockmenu: () => svg(120, box(8, 8, 200, 104, 10) + t(24, 34, 'File', 'start', 700) + t(24, 66, 'Share…') + t(24, 96, 'Add to Dock…') + ring(108, 90, 196, 34)),
+    add: () => svg(136, box(8, 8, 324, 120) + t(316, 38, 'Add', 'end', 700) + ring(300, 32, 58, 38) + app(22, 22, 40) + t(74, 48, 'Vertexarium') + `<path d="M22 78H318" class="hair"/>` + t(22, 109, 'Open as Web App') + '<rect class="on" x="268" y="90" width="50" height="28" rx="14"/><circle cx="304" cy="104" r="11" fill="#fff"/>'),
+    dockadd: () => svg(96, box(8, 8, 324, 80) + app(22, 26, 44) + t(78, 54, 'Vertexarium') + t(292, 54, 'Add', 'middle', 700) + ring(292, 48, 62, 40)),
+    button: () => svg(76, '<rect class="on" x="50" y="14" width="240" height="48" rx="12"/>' + `<text x="170" y="44" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">Install Vertexarium</text>` + ring(170, 38, 256, 62)),
+    address: () => svg(76, box(8, 12, 324, 52, 26) + t(28, 44, 'vertexarium.com/alpha') + g(300, 38, I.install) + ring(300, 38, 46)),
+    confirm: () => svg(104, box(8, 8, 324, 88) + app(22, 24, 44) + t(78, 44, 'Install app?', 'start', 700) + t(78, 68, 'Vertexarium') + t(282, 80, 'Install', 'middle', 700) + ring(282, 74, 82, 36)),
+    icon: () => svg(116, app(138, 9, 64) + t(170, 102, 'Vertexarium', 'middle') + ring(170, 41, 78, 74).replace(/rx="[0-9.]+"/, 'rx="18"')),
+  };
+})();
+const installSteps = (() => {
+  const open = (where) => ['icon', `Open <b>Vertexarium</b> from ${where}, and type the testers’ password. It is asked only once.`], hs = open('your Home Screen'), add = ['add', 'Leave <b>Open as Web App</b> on, and tap <b>Add</b>.'], home = ['home', 'Scroll down if you need to, and tap <b>Add to Home Screen</b>.'], shr = ['share', 'Tap <b>Share</b>.'];
+  const ask = ['confirm', 'A small window asks. Choose <b>Install</b>.'], bt = ['button', 'Choose <b>Install Vertexarium</b>, at the top of this page.'], ad = ['address', 'Choose the install button at the right end of the address bar.'];
+  const wrong = (b) => [['', `Choose <b>Copy the link</b> below.`], ['', `Open <b>${b}</b>, paste the link in the address bar, and go there. The page will show you the next steps.`]];
+  return {
+    iphone27: ['iPhone: Safari', [['page', 'Tap the button with lines, at the left of the address.'], shr, ['viewmore', 'Tap <b>View More</b>.'], home, add, hs], 'If you see a Share button (a square with an arrow) next to the address, tap that one and go on from step 3.'],
+    iphone26: ['iPhone with iOS 26: Safari', [['more', 'Tap the button with three dots, at the right of the address.'], shr, home, add, hs], 'If you see a Share button (a square with an arrow) instead of the dots, tap that one. If Add to Home Screen is not there, tap View More.'],
+    iphone18: ['Older iPhone: Safari', [['share', 'Tap <b>Share</b>, the square with an arrow, at the bottom.'], home, ['dockadd', 'Tap <b>Add</b>.'], hs], ''],
+    ipad: ['iPad: Safari', [['top', 'Tap <b>Share</b>, the square with an arrow, at the top right.'], ['home', 'Tap <b>Add to Home Screen</b>. If it is not there, tap <b>View More</b> first.'], add, hs], 'If there is no Share button, tap the button with lines or dots next to the address, then Share.'],
+    ioschrome: ['iPhone or iPad: Chrome', [['chromeshare', 'Tap <b>Share</b>, the square with an arrow, at the right of the address.'], home, add, hs], 'If Add to Home Screen is not there, tap View More. If it is still missing, copy the link and open it in Safari.'],
+    iosother: ['iPhone or iPad: another browser', wrong('Safari'), ''],
+    inapp: ['iPhone or iPad: opened from a mail or message app', wrong('Safari'), 'If you see a button with a compass, it opens this page in Safari at once.'],
+    android: ['Android: Chrome', [bt, ask, open('your Home screen or your list of apps')], '', [['vmenu', 'Tap the button with three dots, at the top right.'], ['homeA', 'Tap <b>Add to Home screen</b> (or <b>Install app</b>).'], ask, open('your Home screen or your list of apps')]],
+    samsung: ['Android: Samsung Internet', [bt, ask, open('your Home screen or your list of apps')], '', wrong('Chrome')],
+    firefoxandroid: ['Android: Firefox', wrong('Chrome'), ''], inappandroid: ['Android: opened from a mail or message app', wrong('Chrome'), ''],
+    chromebook: ['Chromebook', [bt, ask, open('the Launcher')], 'On a school’s Chromebook, the school may have turned installing off.', [ad, ask, open('the Launcher')]],
+    edge: ['Windows: Edge', [bt, ask, open('the Start menu')], '', [ad, ask, open('the Start menu')]],
+    chrome: ['Windows, Mac or Linux: Chrome', [bt, ask, open('your apps, as any other')], '', [ad, ask, open('your apps, as any other')]],
+    winfirefox: ['Windows: Firefox', wrong('Microsoft Edge'), 'Edge comes with every Windows computer. Chrome works too.'], linuxfirefox: ['Linux: Firefox', wrong('Chrome or Chromium'), ''],
+    macsafari: ['Mac: Safari', [['dockmenu', 'In the menu bar, choose <b>File ▸ Add to Dock…</b>'], ['dockadd', 'Choose <b>Add</b>.'], open('the Dock')], 'This needs macOS 14 or later. On an older Mac, use Chrome or Edge. If you are in Firefox, open this page in Safari.'],
+  };
+})();
+function installPage(root, w = window) {
+  const d = root.ownerDocument, q = (i) => root.querySelector('#' + i), how = q('gatehow'), btn = q('gatebtn'), sel = q('gatepick'), mine = installKind(w.navigator.userAgent, w.navigator.maxTouchPoints); let ready = null;
+  for (const [k, v] of Object.entries(installSteps)) { const o = d.createElement('option'); o.value = k; o.textContent = v[0]; sel.append(o); } sel.value = mine;
+  const show = () => { const k = sel.value, [, steps, note, other] = installSteps[k], L = other && !(ready && k === mine) ? other : steps; btn.hidden = !(ready && k === mine);
+    how.innerHTML = '<ol>' + L.map(([p, s]) => `<li><p>${s}</p>${p ? installPictures[p]() : ''}</li>`).join('') + '</ol>' + (note ? `<p class="gnote">${note}</p>` : '') + (other && L === other && k === mine ? '<p class="gnote">If the button is missing, Vertexarium may already be installed: look for it among your apps.</p>' : ''); };
+  sel.onchange = show; show(); root.hidden = false;
+  q('gatecopy').onclick = async () => { const u = w.location.href.split(/[?#]/)[0]; let ok = true; try { await w.navigator.clipboard.writeText(u); } catch { ok = false; } q('gatesaid').textContent = ok ? 'The link is copied.' : 'Copy this: ' + u; };
+  w.addEventListener('beforeinstallprompt', (ev) => { ev.preventDefault(); ready = ev; show(); });
+  btn.onclick = async () => { const e = ready; if (!e) return; ready = null; e.prompt(); try { await e.userChoice; } catch { /* the page keeps its other steps */ } show(); };
+  w.addEventListener('appinstalled', () => { ready = null; btn.hidden = true; how.innerHTML = '<p class="gdone"><b>Vertexarium is installed.</b> Open it from your apps, as any other, and type the testers’ password. It is asked only once.</p>'; });
+}
+
 (() => {
   const $ = (i) => document.getElementById(i), alone = ['standalone', 'window-controls-overlay', 'minimal-ui', 'fullscreen'].some((x) => matchMedia(`(display-mode: ${x})`).matches) || navigator.standalone === true;
   if (!alone) {   // a browser tab: how to install it
-    let ask = null; const ua = navigator.userAgent, pad = /iPhone|iPad/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
-    $('gatehow').textContent = pad ? 'In Safari, tap Share, then Add to Home Screen. Open it from there.' : /Android/.test(ua) ? 'In Chrome, open the ⋮ menu and choose Install app (or Add to Home screen).' : /Mac/.test(ua) && !/Chrome|Edg/.test(ua) ? 'In Safari, choose File ▸ Add to Dock.' : 'In Edge or Chrome, choose the install button at the right end of the address bar.';
-    addEventListener('beforeinstallprompt', (ev) => { ev.preventDefault(); ask = ev; $('gatebtn').hidden = false; }); $('gatebtn').onclick = () => { if (ask) ask.prompt(); ask = null; $('gatebtn').hidden = true; };
-    addEventListener('appinstalled', () => { $('gatehow').textContent = 'Vertexarium is installed. Open it from your apps, as any other.'; }); if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {}); $('gate').hidden = false; return;
+    installPage($('gate')); if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {}); return;
   }
   const keep = { get: () => { try { return JSON.parse(localStorage.getItem('vx-alpha')); } catch { return null; } }, set: (v) => { try { localStorage.setItem('vx-alpha', JSON.stringify(v)); } catch { /* asked again next time */ } } };
   let bin = null; const load = async () => bin || (bin = new Uint8Array(await (await fetch('app.bin')).arrayBuffer()));
