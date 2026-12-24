@@ -487,6 +487,29 @@ body.paned:not(.desk) #cmdbar, body.paned:not(.desk) #cmds { display: none; } .s
 form.mform { display: grid; grid-template-columns: fit-content(46%) minmax(0, 1fr); gap: 9px 10px; align-items: center; } .mform > .frow { display: contents; } .mform > .frow > label { justify-self: end; text-align: end; } .mform > .frow.wide { display: grid; grid-column: 1 / -1; margin: 0; } .mform > .frow.wide > label { justify-self: start; text-align: start; } .mform > .frow.num input { width: 110px; } .mform > .fchecks, .mform > .fhead, .mform > .ferr, .mform > .fbtns { grid-column: 1 / -1; } .mform > .ferr:empty { display: none; } .fchecks { display: flex; flex-wrap: wrap; gap: 0 18px; } .fchecks .frow { margin: 0; }
 .mform > .fline { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; } .fline .frow { margin: 0; display: flex; align-items: center; gap: 8px; min-height: 0; } .mform .fline input:not([type=checkbox]) { width: 78px; } .mform .fline select { width: auto; max-width: 260px; } .fline .frow.check { min-width: 74px; } dialog.ask.roomy { width: min(620px, calc(100vw - 20px)); }
 .mform textarea, .sbody > textarea { width: 100%; box-sizing: border-box; }
+
+/* the guided tours (tours.js) */
+#tour { position: fixed; z-index: 80; width: min(380px, calc(100vw - 12px)); box-sizing: border-box; padding: 10px 14px 12px; border-radius: 14px; background: var(--gl-ui-panel, #fff); color: var(--gl-ui-text, #1c1c1e); border: 1px solid var(--gl-ui-separator); box-shadow: 0 10px 36px rgba(0, 0, 0, .32); font-size: calc(14px * var(--ui, 1)); text-align: start; }
+body:not(.desk) #tour { width: min(560px, calc(100vw - 12px)); font-size: calc(16px * var(--ui, 1)); }
+#touroffer { position: fixed; z-index: 70; left: 50%; bottom: 56px; transform: translateX(-50%); width: min(460px, calc(100vw - 20px)); box-sizing: border-box; padding: 14px 16px; border-radius: 14px; background: var(--gl-ui-panel, #fff); color: var(--gl-ui-text); border: 1px solid var(--gl-ui-separator); box-shadow: 0 10px 36px rgba(0, 0, 0, .3); font-size: calc(15px * var(--ui, 1)); } #touroffer p { margin: 0 0 12px; }
+#tour .thead { display: flex; align-items: center; gap: 8px; min-height: 30px; cursor: move; touch-action: none; color: var(--gl-ui-secondary, #5c5c61); font-size: calc(12px * var(--ui, 1)); } #tour .tname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#tour h2 { margin: 2px 0 4px; padding: 0; font-size: 1.15em; font-weight: 600; text-align: start; } #tour p { margin: 0 0 10px; line-height: 1.38; max-height: min(34vh, 300px); overflow: auto; }
+#tour .tbtns, #touroffer .tbtns { display: flex; align-items: center; gap: 8px; } #tour .tbtns .spacer, #touroffer .spacer { flex: 1; }
+#tour button, #touroffer button { box-sizing: border-box; min-height: 30px; min-width: 34px; margin: 0; padding: 3px 12px; border-radius: 9px; border: 1px solid var(--gl-ui-separator); background: var(--gl-ui-window, #f2f2f7); color: inherit; font: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+#tour button[hidden] { display: none; } #tour button:disabled { opacity: .45; cursor: default; } #tour .tq { border: 0; background: none; padding: 3px 6px; } #tour .tnext, #touroffer .tnext { background: #0a60d8; border-color: #0a60d8; color: #fff; min-width: 74px; font-weight: 600; }
+body:not(.desk) #tour button, body:not(.desk) #touroffer button { min-height: 44px; min-width: 44px; border-radius: 12px; }
+#tour button:focus-visible, #tour p:focus-visible { outline: 3px solid var(--gl-ui-accent, #0a60d8); outline-offset: 2px; }
+#tourring { position: fixed; z-index: 78; box-sizing: border-box; border: 4px solid #ff8c1a; border-radius: 12px; pointer-events: none; box-shadow: 0 0 0 2px rgba(255, 255, 255, .85); }
+#tourshield { position: fixed; inset: 0; z-index: 15; touch-action: none; } #tourring[hidden], #tourghost[hidden], #tourshield[hidden] { display: none; }
+#tourghost { position: fixed; z-index: 81; left: 0; top: 0; pointer-events: none; transition: transform .5s ease; } #tourghost.now { transition: none; }
+#tourghost .garrow { position: absolute; left: -2px; top: -2px; } #tourghost .gsay { position: absolute; left: 24px; top: 16px; white-space: nowrap; padding: 4px 10px; border-radius: 9px; background: rgba(20, 20, 22, .92); color: #fff; font-size: calc(14px * var(--ui, 1)); } #tourghost.left .gsay { left: auto; right: 6px; }
+#tourghost .gdot { position: absolute; left: -16px; top: -16px; width: 32px; height: 32px; box-sizing: border-box; border-radius: 50%; border: 3px solid #ff8c1a; opacity: 0; } #tourghost.press .gdot { animation: tpress .5s ease-out; } @keyframes tpress { from { opacity: 1; transform: scale(.3); } to { opacity: 0; transform: scale(1.4); } }
+@media (prefers-reduced-motion: reduce) { #tourghost { transition: none; } #tourghost.press .gdot { animation: none; opacity: 1; } }
+/* a dialog leaves the card its place: beside it on a computer, under it on a tablet and a phone */
+.tourside dialog[open] { margin-left: 24px; margin-right: auto; max-width: calc(100vw - 440px); }
+.touring:not(.tourside) dialog[open] { margin-top: 8px; margin-bottom: auto; max-height: calc(100dvh - var(--tourh, 0px) - 16px); }
+.touring:not(.tourside) #wrap { margin-bottom: var(--tourroom, 0px); }
+.touring:not(.tourside) section.card { top: 8px !important; max-height: calc(100dvh - var(--tourh, 0px) - 16px) !important; }
 </style>
 </head>
 <body>
