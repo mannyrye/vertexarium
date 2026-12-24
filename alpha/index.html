@@ -306,6 +306,9 @@ dialog.lab pre.answer.linfo { font: 14px/1.45 var(--gl-font-ui); max-height: non
 #files .ffoot > button:not(.glyph) { border: 0; background: none; color: var(--gl-ui-accent, #0a63d1); font-size: 16px; min-height: 44px; } #files .ffoot { align-items: center; }
 .fmove .frows { display: grid; max-height: 50vh; overflow: auto; } .fmove .frow3 { display: flex; align-items: center; gap: 12px; min-height: 48px; border: 0; border-bottom: 1px solid var(--gl-ui-separator); border-radius: 0; background: none; text-align: start; font-size: 16px; } .fmove .frow3 .fname { display: grid; } .fmove .frow3 .fname b { font-weight: 500; } .fmove .frow3[aria-disabled=true] { opacity: .65; }
 #files .fsw { border-radius: 0; } #files .frow2 { border-radius: 0; overflow: hidden; } #files :not(.frow2) + .frow2, #files .frow2:first-child { border-start-start-radius: 12px; border-start-end-radius: 12px; } #files .frow2:not(:has(+ .frow2)) { border-end-start-radius: 12px; border-end-end-radius: 12px; border-bottom: 0; } #files .fgap { height: 22px; }
+
+/* the list of graphs lies behind the clock too: its first row starts where the menus do, below iPadOS's blur (Ramón's iPad, Dec 23 2026) */
+@media (display-mode: standalone) and (pointer: coarse) { #files { padding-top: calc(env(safe-area-inset-top) + min(env(safe-area-inset-top), 26px)); } }
 </style>
 </head>
 <body>
