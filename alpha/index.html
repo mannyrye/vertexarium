@@ -289,7 +289,7 @@ body.files { padding-left: calc(320px + env(safe-area-inset-left)); } @media (ma
 .crow { display: grid; grid-template-columns: 1fr 44px; align-items: center; } .cown { display: flex; align-items: center; gap: 8px; } .cown span { flex: 1; }
 #navigator { position: absolute; z-index: 5; display: grid; grid-template-rows: 30px minmax(0, 1fr) 20px; background: var(--gl-ui-panel); border-radius: 14px; box-shadow: 0 4px 24px rgba(0, 0, 0, .18), 0 0 0 .5px var(--gl-ui-separator); overflow: hidden; touch-action: none; } #navigator .nstrip { position: relative; display: grid; place-items: center; font-size: 13px; font-weight: 600; border-bottom: 1px solid var(--gl-ui-separator); cursor: move; } #navigator .nstrip button { position: absolute; left: 0; top: 0; width: 36px; height: 30px; min-height: 0; padding: 0; border: 0; background: none; display: grid; place-items: center; }
 #navigator canvas { width: 100%; height: 100%; touch-action: none; cursor: grab; } #navigator .nfoot { border-top: 1px solid var(--gl-ui-separator); position: relative; cursor: move; } #navigator .ngrip { position: absolute; right: 0; top: 0; width: 44px; height: 20px; display: grid; place-items: center; cursor: nwse-resize; }
-@media (max-width: 599px) { body:not(.desk) #bar #filesbtn { display: grid; min-width: 40px; padding: 0 4px; } #navigator { display: none; } }
+@media (max-width: 599px) { body:not(.desk) #bar #filesbtn { display: grid; min-width: 44px; padding: 0 4px; } #navigator { display: none; } }
 #files h3 { border: 0; padding: 0; }
 
 /* Skolem Sequences and Triple Systems */
@@ -299,6 +299,13 @@ dialog.lab { width: min(1080px, calc(100vw - 24px)); max-width: none; height: mi
 .lsteps { display: flex; border: 1px solid var(--gl-ui-separator); border-radius: 10px; overflow: hidden; } .lsteps button { flex: 1; min-height: 44px; border: 0; border-radius: 0; background: none; } .lsteps button[aria-selected=true] { background: #0a63d1; color: #fff; }
 dialog.lab pre.answer.linfo { font: 14px/1.45 var(--gl-font-ui); max-height: none; }
 .lpic { grid-template-columns: minmax(0, 1fr); } .lctl { grid-template-columns: minmax(0, 1fr); } @media (max-width: 599px) { dialog.lab .shead h2 { font-size: 15px; padding-left: 8px; } }
+
+#files .fbar .ftitle { flex: 1; text-align: center; font-size: 17px; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #files .fbar .fback { max-width: 45%; } #files .fback span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #files .fred { border: 0; background: none; color: #c4271d; font-size: 16px; min-height: 44px; } #files button:disabled { opacity: .4; }
+#files .fopen { touch-action: pan-y; } #files .fname { flex: 1; } #files .flock, #files .fchev { opacity: .6; display: grid; place-items: center; } #files .frow2.here .fname b { font-weight: 700; } #files .muted { padding: 6px 10px; font-size: 14px; }
+#files .fsw { border: 0; align-self: stretch; min-width: 62px; padding: 0 6px; color: #fff; font-size: 14px; } #files .fsw.blue { background: #0a63d1; } #files .fsw.indigo { background: #4b46c0; } #files .fsw.red { background: #c4271d; } #files .frow2.swiped { overflow: hidden; } #files .frow2.swiped .fmore, #files .frow2.swiped .ficon { display: none; }
+#files .ffoot > button:not(.glyph) { border: 0; background: none; color: var(--gl-ui-accent, #0a63d1); font-size: 16px; min-height: 44px; } #files .ffoot { align-items: center; }
+.fmove .frows { display: grid; max-height: 50vh; overflow: auto; } .fmove .frow3 { display: flex; align-items: center; gap: 12px; min-height: 48px; border: 0; border-bottom: 1px solid var(--gl-ui-separator); border-radius: 0; background: none; text-align: start; font-size: 16px; } .fmove .frow3 .fname { display: grid; } .fmove .frow3 .fname b { font-weight: 500; } .fmove .frow3[aria-disabled=true] { opacity: .65; }
+#files .fsw { border-radius: 0; } #files .frow2 { border-radius: 0; overflow: hidden; } #files :not(.frow2) + .frow2, #files .frow2:first-child { border-start-start-radius: 12px; border-start-end-radius: 12px; } #files .frow2:not(:has(+ .frow2)) { border-end-start-radius: 12px; border-end-end-radius: 12px; border-bottom: 0; } #files .fgap { height: 22px; }
 </style>
 </head>
 <body>
