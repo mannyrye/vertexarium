@@ -15,7 +15,12 @@
 <main id="main">
 <h1>Draw a graph. Then ask it questions.</h1>
 <p class="lead">Vertexarium is an app for graph theory on iPad, iPhone and Mac. You draw a graph with a finger, a pencil or a mouse, and work on it as you would on paper, except that this paper can compute.</p>
-<figure><img src="images/ipad.png" width="1640" height="2360" alt="Vertexarium on an iPad: the cube graph drawn with colored vertices and edges, the tools at the left and the menus along the top."><figcaption>The cube graph on an iPad.</figcaption></figure>
+<figure><img id="tank" src="images/aquarium.svg" width="1600" height="960" alt="An aquarium drawn entirely with vertices and edges: a big orange fish, a puffer fish, an angelfish and schools of small fish blowing bubbles, a jellyfish, an octopus, kelp and coral, and the Petersen graph resting on the sand like a sea star."><figcaption>An aquarium made of graphs. The sea star is the Petersen graph, and the small fish are fish graphs. <button type="button" id="hold">Hold still</button></figcaption></figure>
+<script>
+(() => { const t = document.getElementById('tank'), b = document.getElementById('hold'); let still = false;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) b.hidden = true;
+  b.onclick = () => { still = !still; t.src = still ? 'images/aquarium-still.svg' : 'images/aquarium.svg'; b.textContent = still ? 'Move' : 'Hold still'; }; })();
+</script>
 <div class="two">
 <section><h2>Labelings</h2><p>Super edge-magic, edge-magic, harmonious, graceful, vertex-magic total, antimagic, L(2,1), prime and cordial labelings: find one, count them, or check your own.</p></section>
 <section><h2>Products and voltage graphs</h2><p>The ⊗<sub>h</sub>-product (the Kronecker h-product), Cartesian and strong products, coronas, and derived graphs from voltage assignments.</p></section>

@@ -11,6 +11,7 @@ nav { display:flex; gap:8px 22px; flex-wrap:wrap; } nav a { display:inline-block
 h1 { font-size: clamp(2rem, 6vw, 3.1rem); line-height:1.15; margin: 1.2rem 0 .8rem; text-wrap:balance; } h2 { font-size:1.6rem; line-height:1.25; margin:2.4rem 0 .6rem; }
 main p, main li { max-width: 42rem; } .lead { font-size:1.45rem; } .quiet { color:var(--quiet); }
 figure { margin:2rem 0; } figure img { width:100%; height:auto; border:1px solid var(--line); border-radius:14px; display:block; } figcaption { color:var(--quiet); font-size:1.1rem; margin-top:.5rem; }
+figcaption button { font:inherit; color:var(--link); background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:6px 16px; min-height:44px; margin:6px 0 0; display:block; } figcaption button:focus-visible { outline:3px solid var(--link); outline-offset:3px; }
 .two { display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap:8px 40px; } .two h2 { margin-top:1.4rem; }
 .draft { background:var(--soft); border:2px solid var(--line); border-radius:12px; padding:12px 18px; }
 footer { border-top:1px solid var(--line); margin-top:3.5rem; padding-top:18px; padding-bottom:40px; color:var(--quiet); font-size:1.1rem; }
