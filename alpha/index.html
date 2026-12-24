@@ -340,6 +340,8 @@ body.phone.ipadwin #bar { padding-inline-start: 78px; }
 :root.kb dialog[open]:not(.present) { margin: calc(var(--vtop) + 6px) auto auto; max-height: calc(var(--vis) - 12px); }
 body.gray #canvas { filter: grayscale(1); } body.nostatus #status { display: none !important; }
 dialog.doc { width: min(860px, calc(100vw - 20px)); height: min(900px, calc(100dvh - 24px)); overflow: hidden; } dialog.doc[open] { display: flex; flex-direction: column; } dialog.doc .shead { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 18px; border-bottom: 1px solid var(--gl-ui-separator); } dialog.doc h2 { margin: 0; } dialog.doc iframe { flex: 1; width: 100%; border: 0; }
+dialog.doc.wide { width: min(1180px, calc(100vw - 20px)); height: calc(100dvh - 24px); } body.desk.nobar #opts { display: none; }
+@media (max-width: 599px) { dialog.doc, dialog.doc.wide { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border-radius: 0; } dialog.doc .shead { padding-top: calc(8px + env(safe-area-inset-top)); } }
 </style>
 </head>
 <body>
