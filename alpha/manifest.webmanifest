@@ -28,8 +28,8 @@
   "launch_handler": {
     "client_mode": "focus-existing"
   },
-  "theme_color": "#0F3D3E",
-  "background_color": "#0F3D3E",
+  "theme_color": "#481E4E",
+  "background_color": "#481E4E",
   "icons": [
     {
       "src": "icons/icon-192.png",
