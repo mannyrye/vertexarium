@@ -582,6 +582,10 @@ body.solo #bar, body.solo #tabs, body.solo #cmds, body.solo #opts, body.solo #si
 body.machined:not(:has(#machine.running)) #toast { z-index: 5; } .mmat thead th { padding-bottom: 7px; } .mmat tbody tr:first-child td { border-top: 1px solid transparent; }
 /* a panel of the apps (machineapp.js): the window alone, as large as the panel, with what it says under it */
 body.solo.panel #wrap { visibility: hidden; } body.solo.panel #counts, body.solo.panel #status button { display: none !important; } body.solo.panel .card { inset: 0 0 auto 0 !important; width: auto !important; height: calc(100% - 46px); max-height: none !important; border: 0; border-radius: 0; box-shadow: none; } body.solo.panel .card .strip { display: none; } body.solo.panel .card .cbody { flex: 1; overflow: auto; } body.solo.panel .spm { max-height: 46vh; } body.solo.panel #status { min-height: 46px; position: relative; z-index: 21; }
+
+/* Cops and Robbers (cops.js): the cops are blue squares with their numbers, the robber an orange triangle */
+.clb { width: 100%; height: auto; max-height: 46vh; border: 1px solid var(--gl-ui-separator); border-radius: 8px; background: #fff; touch-action: manipulation; } .clb text { text-anchor: middle; font-weight: 600; fill: #111; pointer-events: none; } .cle line, .cle circle { stroke: #6b6b6b; stroke-width: 1.6; fill: none; } .clv { cursor: pointer; outline: none; } .clv .dot { fill: #fff; stroke: #222; stroke-width: 1.5; } .clv .hit { fill: transparent; } .clv .ring { fill: none; stroke: #0a63d1; stroke-width: 3; stroke-dasharray: 5 3; } .clv:focus-visible .hit { stroke: #111; stroke-width: 3; }
+.cop rect { fill: #1f6fb5; stroke: #fff; stroke-width: 1.5; } .cop.sel rect { stroke: #111; stroke-width: 3; } .clb .cop text, .clb .rob text { fill: #fff; } .rob path { fill: #b45200; stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; } .clg .clw { font-weight: 600; } .clc button[aria-pressed="true"] { outline: 2px solid var(--gl-ui-accent, #0a63d1); } .clg .spr .spk { flex: 1 1 122px; } .clg .spr .spk:nth-child(2) { flex: 0 1 64px; }
 </style>
 </head>
 <body>
@@ -662,7 +666,7 @@ function installPage(root, w = window) {
 }
 
 (() => {
-  const PAGE = '8f38f5b31689', $ = (i) => document.getElementById(i), alone = ['standalone', 'window-controls-overlay', 'minimal-ui', 'fullscreen'].some((x) => matchMedia(`(display-mode: ${x})`).matches) || navigator.standalone === true;
+  const PAGE = '89350b988e1e', $ = (i) => document.getElementById(i), alone = ['standalone', 'window-controls-overlay', 'minimal-ui', 'fullscreen'].some((x) => matchMedia(`(display-mode: ${x})`).matches) || navigator.standalone === true;
   if (!alone) {   // a browser tab: how to install it
     installPage($('gate')); if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
     // the copy kept on the device may be an old one, and an installed Vertexarium open with work in it is not to be disturbed: this page alone is put up to date (Dec 31 2026)
